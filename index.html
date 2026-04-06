@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JS Functions & Events</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>JavaScript Functions & Events</h1>
+
+    <!-- Counter Section -->
+    <h2>Counter: <span id="count">0</span></h2>
+    <button id="increase">Increase</button>
+    <button id="decrease">Decrease</button>
+
+    <hr>
+
+    <!-- Input Section -->
+    <h2>Live Input</h2>
+    <input type="text" id="nameInput" placeholder="Type something...">
+    <p id="output"></p>
+
+    <script>
+        // ===== FUNCTION SECTION =====
+
+        let count = 0;
+
+        function updateDisplay() {
+            document.getElementById("count").textContent = count;
+        }
+
+        function increaseCount() {
+            count++;
+            updateDisplay();
+        }
+
+        function decreaseCount() {
+            count--;
+            updateDisplay();
+        }
+
+        // ===== EVENT HANDLING =====
+
+        document.getElementById("increase").addEventListener("click", increaseCount);
+        document.getElementById("decrease").addEventListener("click", decreaseCount);
+
+        document.getElementById("nameInput").addEventListener("input", function(event) {
+            document.getElementById("output").textContent = "You typed: " + event.target.value;
+        });
+
+    </script>
+
+</body>
+</html>
